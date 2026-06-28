@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Review"
+  short_description: "用中文 review 代码设计与重构机会，输出可执行建议"
+  default_prompt: "Use $design-review to review 指定文件或当前 diff，并用中文输出设计与重构建议。"
