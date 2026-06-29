@@ -2,11 +2,11 @@
 
 Source note: Adapted from `anthropics/claude-plugins-official`, `plugins/code-simplifier/agents/code-simplifier.md`, https://github.com/anthropics/claude-plugins-official.
 
-Use this lens when the user asks for refactoring, elegance, simplification, maintainability, or "make this cleaner." The goal is behavior-preserving clarity, not fewer lines.
+Use this lens when the user asks for refactoring, elegance, simplification, maintainability, or "make this cleaner." The goal is clean, direct, behavior-preserving design, not fewer lines and not the smallest possible diff.
 
 ## Non-Negotiable Rule
 
-Preserve behavior exactly. A simplification is invalid if it changes outputs, side effects, error behavior, ordering, or supported edge cases.
+Preserve external behavior unless the user explicitly asks for behavior redesign. A simplification is invalid if it silently changes outputs, side effects, error behavior, ordering, or supported edge cases.
 
 ## Simplification Signals
 
@@ -18,6 +18,8 @@ Preserve behavior exactly. A simplification is invalid if it changes outputs, si
 - Feature-specific logic leaking into shared utilities.
 - Comments explaining obvious "what" instead of useful "why."
 - Code that is technically correct but harder than neighboring code to extend.
+- Local fixes that leave the real design problem intact.
+- Files that need a clearer split of responsibilities, even if that requires moving code.
 
 ## Balance Checks
 
@@ -27,11 +29,11 @@ Do not recommend simplification when:
 - Inlining would hide intent at the call site.
 - Duplication represents different business knowledge that may change separately.
 - The code is performance-sensitive and the simpler form would need measurement first.
-- The refactor would be broader than the user-requested scope.
+- The broader refactor solves no real clarity, boundary, or domain problem.
 
 ## Suggested Refactor Shape
 
-Prefer the smallest safe step:
+Prefer the cleanest coherent target design. Then explain the migration path. Do not downgrade a better design only because it changes more lines, crosses files, or takes multiple steps.
 
 - rename one concept
 - extract one helper
@@ -39,6 +41,8 @@ Prefer the smallest safe step:
 - split one overloaded function
 - make one boundary explicit
 - collapse one duplicate branch
+- move responsibilities to the module that owns them
+- replace incidental abstractions with direct domain concepts
+- reorganize a file when the current structure hides the main flow
 
-Each suggestion must include how to verify behavior stayed the same.
-
+Each suggestion must include how to verify behavior stayed the same and what risk the larger refactor introduces, if any.

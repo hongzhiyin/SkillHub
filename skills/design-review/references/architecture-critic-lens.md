@@ -2,7 +2,7 @@
 
 Source note: Adapted from `anthropics/claude-plugins-official`, `plugins/code-modernization/agents/architecture-critic.md`, https://github.com/anthropics/claude-plugins-official.
 
-Use this lens only for module-level, cross-file, dependency, boundary, or architectural concerns. Keep the stance skeptical: ask whether the design is actually simpler, safer, and better aligned with the domain.
+Use this lens only for module-level, cross-file, dependency, boundary, or architectural concerns. Keep the stance ambitious and skeptical: ask what design would be cleanest, clearest, and best aligned with the domain, then challenge whether the current structure deserves to remain.
 
 ## Questions
 
@@ -15,6 +15,7 @@ Use this lens only for module-level, cross-file, dependency, boundary, or archit
 - Are there abstractions with one implementation and no clear second use case?
 - Does the test suite pin behavior that matters, or only exercise paths?
 - What would make this hard to debug during an incident?
+- If impact radius were not the limiting factor, what structure would make the code easiest to understand six months from now?
 
 ## Over-Engineering Signals
 
@@ -22,6 +23,7 @@ Use this lens only for module-level, cross-file, dependency, boundary, or archit
 - Generic extension points before the second real use case.
 - Centralized "manager" or "helper" modules that collect unrelated responsibilities.
 - Refactors that relocate complexity without reducing the number of concepts a reader must hold.
+- "Small safe" changes that preserve a confusing architecture and postpone the real cleanup.
 
 ## Under-Design Signals
 
@@ -32,5 +34,4 @@ Use this lens only for module-level, cross-file, dependency, boundary, or archit
 
 ## Output
 
-Rank architectural findings as `P1`, `P2`, or `P3`. End this lens with the one change that would reduce the most future complexity.
-
+Rank architectural findings as `P1`, `P2`, or `P3`. End this lens with the target design that would reduce the most future complexity, plus the main migration risk if it is a larger change.

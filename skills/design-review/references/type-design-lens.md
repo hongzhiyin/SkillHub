@@ -48,5 +48,4 @@ The type should prevent real bugs or clarify real business concepts. Avoid elabo
 
 ## Output
 
-For each important type issue, include the invariant, the current weakness, and the minimal safer shape.
-
+For each important type issue, include the invariant, the current weakness, and the cleanest safer type shape. Do not limit the recommendation to the smallest type edit when a clearer model would better express the domain.
