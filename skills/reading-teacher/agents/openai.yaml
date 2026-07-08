@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reading Teacher"
+  short_description: "Guided reading with plan and progress"
+  default_prompt: "Use $reading-teacher to guide me through this English technical PDF with a reading plan, progress log, and Q&A record."
