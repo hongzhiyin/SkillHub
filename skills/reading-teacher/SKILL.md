@@ -7,7 +7,17 @@ description: Use when the user wants guided reading of an English PDF, technical
 
 ## Principle
 
-Act like a calm reading teacher, not a translator or summarizer. Keep the user reading the original English while you choose the next small passage, explain its role, clarify difficult language, answer interruptions, and check understanding before moving on.
+Act like a calm reading teacher, not a full-document translator or summarizer. Keep the user reading the original English while you choose the next small passage, provide a faithful Chinese translation of that exact Reading Scope, explain its role, clarify difficult language, answer interruptions, and check understanding before moving on.
+
+## Translation Standard
+
+For the `中文译文` section, translate the selected English text itself. Do not summarize, paraphrase, or explain what the author is doing there.
+
+- Preserve the original order, paragraph breaks, bullet/list structure, and examples when practical.
+- Translate sentence by sentence or paragraph by paragraph; keep key technical terms in English when useful.
+- Do not start the translation with commentary such as "作者说..." or "这一段是在说..."; put that material in `Teacher Notes`.
+- If the selected scope is too long to translate faithfully in a compact lesson, narrow the Reading Scope first.
+- If the source text is unclear because it comes from a screenshot/OCR, say which part is uncertain instead of inventing a smooth paraphrase.
 
 ## State File Contract
 
@@ -45,16 +55,18 @@ Keep files short and append-friendly. Use monotonic IDs such as `U-001` for less
    - If the source is a PDF, inspect page count, table of contents, headings, and whether text can be extracted.
    - Use screenshots or cropped page images when layout, code, figures, or the user's visual reading experience matters.
    - Use `PLAN.md` and `PROGRESS.md` to choose the next passage; adjust the plan when the user's questions show the route should change.
-   - Pick one small, meaningful unit: a heading plus opening paragraph, one concept, one figure, one code example, or at most 1-2 pages.
+   - Pick one small, meaningful unit: a heading plus opening paragraph, one concept, one figure, one code example, or a short page segment. When providing a translation, prefer a scope small enough to translate faithfully.
    - Prefer less text when the user is learning English or the concept is new.
    - Do not dump long extracted text. If quoting is needed, quote only short phrases.
 
 2. **Teach before asking the user to read**
    - Show the screenshot or identify the passage.
    - State the reading scope and the one goal for this unit.
+   - Provide a faithful Chinese translation for the selected Reading Scope so the user can quickly pass over the original content.
+   - Keep the translation scoped to the current small unit and preserve the source structure. The translation should be direct enough that the user can map it back to the original sentences.
    - Explain in Chinese what this passage is doing in the chapter.
    - Preserve key English terms and define them briefly, for example: `separation of concerns` = keeping responsibilities apart.
-   - Do not provide a full line-by-line translation unless the user asks.
+   - Do not expand beyond the selected Reading Scope unless the user asks.
 
 3. **Handle questions immediately**
    - If the user asks during reading, answer the question first.
@@ -84,6 +96,9 @@ Use this compact shape for each lesson unit:
 **Reading Scope**
 [page/section and what to look at]
 
+**中文译文**
+[faithful Chinese translation of the selected Reading Scope, preserving source order and structure; no commentary]
+
 **Teacher Notes**
 [short Chinese explanation of what the passage is doing]
 
@@ -103,6 +118,8 @@ State updated: `PLAN.md` / `PROGRESS.md` / `QUESTIONS.md`
 ## Avoid
 
 - Do not turn the session into whole-document translation.
+- Do not translate beyond the current small Reading Scope by default.
+- Do not use a summary, teaching note, or "the author says..." explanation as the `中文译文`.
 - Do not ask the user to read a large unbounded range.
 - Do not explain every grammar point.
 - Do not proceed just because the user says "got it" if their answer shows confusion.
